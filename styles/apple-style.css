@@ -1,0 +1,142 @@
+:root {
+    --font-apple: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --text-primary: #1d1d1f;
+    --text-secondary: #86868b;
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f5f7;
+    --accent-blue: #0066cc;
+}
+
+body {
+    font-family: var(--font-apple);
+    color: var(--text-primary);
+    background-color: var(--bg-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+}
+
+/* Hero Headlines */
+h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+}
+
+/* Subheadings */
+p.lead {
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
+    font-weight: 400;
+    color: var(--text-secondary);
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+}
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    li{
+        visibility: hidden;
+    }
+}
+
+.navbar:hover{
+    li{
+        visibility: visible;
+    }
+}
+
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 24px;
+}
+
+.bento-card {
+    grid-column: span 6;
+    /* Adjust to 4, 6, 8, or 12 for asymmetry */
+    background-color: var(--bg-secondary);
+    border-radius: 28px;
+    padding: 40px;
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s ease;
+}
+
+.bento-card:hover {
+    transform: scale(1.015);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+}
+
+@media (max-width: 768px) {
+    .bento-card {
+        grid-column: span 12;
+    }
+}
+
+/* Primary Pill Button */
+.btn-pill {
+    display: inline-block;
+    background-color: var(--accent-blue);
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 400;
+    padding: 12px 24px;
+    border-radius: 980px;
+    /* Forces full pill shape */
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.btn-pill:hover {
+    background-color: #0077ed;
+}
+
+/* Secondary Text Link */
+.link-arrow {
+    color: var(--accent-blue);
+    font-size: 17px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.link-arrow:hover {
+    text-decoration: underline;
+}
+
+.link-arrow::after {
+    content: "›";
+    font-size: 20px;
+    transition: transform 0.2s ease;
+}
+
+.link-arrow:hover::after {
+    transform: translateX(3px);
+}
+
+.section-dark {
+    background-color: #000000;
+    color: #f5f5f7;
+    padding: 100px 24px;
+    text-align: center;
+}
+
+.section-dark .gradient-text {
+    background: linear-gradient(90deg, #ff7e5f, #feb47b, #86a8e7);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
