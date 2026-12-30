@@ -1,1 +1,110 @@
-@import "tokens.css"
+@import "tokens.css";
+
+@keyframes itemAppear {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+body{
+    display: grid;
+    font-family: var(--font-apple);
+    color: var(--text-primary);
+    background-color: var(--bg-primary);
+    padding: 0.25rem 4.5rem;
+
+
+}
+
+
+nav {
+    padding: 2dvh 1dvh 1.25dvh;
+    position: relative;
+
+    input {
+        position: absolute;
+        opacity: 0;
+    }
+
+    label[for="navigation"] {
+        display: flex;
+        flex-direction: column;
+        gap: 8.8px;
+        cursor: pointer;
+        width: 36px;
+        height: 30px;
+        border: 0 solid grey;
+        padding: 4px 2px 1px;
+        margin-left: auto;
+    }
+
+    label span {
+        width: 36px;
+        height: 3.2px;
+        border-radius: 999px;
+        background: var(--text-secondary);
+        transition: transform 280ms ease,
+            opacity 280ms ease;
+    }
+
+    ul {
+        display: none;
+        list-style: none;
+        margin: 0;
+        padding: 1dvh;
+
+        li a {
+            display: block;
+            padding: 0.5rem 0.25rem;
+            color: brown;
+            text-decoration: none;
+        }
+    }
+
+    #navigation:focus-visible+label {
+        outline: 2px solid currentColor;
+    }
+
+    #navigation:hover {
+        +label {
+            span { background: var(--text-primary); }
+            border: 0.5dvh solid var(--text-secondary);
+            border-radius: 2dvh;
+        }
+
+    }
+
+    #navigation:checked{
+        +label{
+            .top { transform: translateY(12px) rotate(45deg); }
+            .bottom { transform: translateY(-12px) rotate(-45deg); }
+            .middle { opacity: 0; }
+        }
+
+        ~ ul {
+            display: block;
+
+            li {
+                opacity: 0;
+                transform: translateY(10px);
+                animation: itemAppear 0.35s ease-out forwards;
+                animation-delay: calc(var(--i) * 80ms);
+            }
+        }
+        
+    }
+
+    li:hover {
+        background-color: var(--bg-secondary);
+
+        a {
+            color: darkgoldenrod;
+        }
+    }
+}
+
+
+
+
+

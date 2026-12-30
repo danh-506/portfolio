@@ -6,20 +6,26 @@
     <title>Software Projects</title>
 
     <!--<link rel="stylesheet" href="styles/apple-style.css"/>-->
-    <link rel="stylesheet" href="styles/global.css" />
-    <link rel="stylesheet" href="styles/layout.css" />
-    <link rel="stylesheet" href="styles/tokens.css" />
+    <link rel="stylesheet" href="../styles/global.css" />
+    <link rel="stylesheet" href="../styles/layout.css" />
+    <link rel="stylesheet" href="../styles/tokens.css" />
 
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="navbar">
+    <nav>
+        <input id="navigation" type="checkbox" />
+        <label for="navigation" aria-label="Toggle navigation">
+            <span class="top"></span>
+            <span class="middle"></span>
+            <span class="bottom"></span>
+        </label>
         <ul>
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="resume.html">Resume</a></li>
-            <li><a href="software-projects.html">Software Based Projects</a></li>
-            <li><a href="hardware-projects.html">Hardware Based Projects</a></li>
-            <li><a href="current-projects.html">Current Projects</a></li>
+            <li style="--i: 0"><a href="../index.html">Home</a></li>
+            <li style="--i: 1"><a href="resume.html">Resume</a></li>
+            <li style="--i: 2"><a href="software-projects.html">Software Based Projects</a></li>
+            <li style="--i: 3"><a href="hardware-projects.html">Hardware Based Projects</a></li>
+            <li style="--i: 4"><a href="current-projects.html">Current Projects</a></li>
         </ul>
     </nav>
 </body>
